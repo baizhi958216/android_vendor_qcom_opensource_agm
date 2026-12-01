@@ -9,6 +9,8 @@ cc_library_shared {
     defaults: [
         "android_hardware_qtiaudio_config_defaults",
     ],
+    // Keep the 32-bit tinyalsa/tinycompress IPC client path.
+    compile_multilib: "both",
     owner: "qti",
     vendor: true,
 

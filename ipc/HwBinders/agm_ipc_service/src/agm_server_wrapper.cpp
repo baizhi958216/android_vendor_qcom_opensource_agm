@@ -63,6 +63,7 @@
 
 #define LOG_TAG "agm_server_wrapper"
 #include "inc/agm_server_wrapper.h"
+#include <inttypes.h>
 #include <log/log.h>
 #include <cutils/list.h>
 #include <cutils/android_filesystem_config.h>
@@ -231,11 +232,11 @@ void add_fd_to_list(uint64_t sess_handle, int input_fd, int dup_fd)
                                      list);
             if (session_handle->handle == sess_handle) {
                 if (session_handle->shared_mem_fd_list.size() > MAX_CACHE_SIZE) {
-                    ALOGE("%s cache limit exceeded handle %lx [input %d - dup %d] ",
+                    ALOGE("%s cache limit exceeded handle %" PRIx64 " [input %d - dup %d] ",
                             __func__ , sess_handle, input_fd, dup_fd );
                 }
                 session_handle->shared_mem_fd_list.push_back(std::make_pair(input_fd, dup_fd));
-                ALOGV("sess_handle %lx, session_id:%d input_fd %d, dup fd %d", session_handle->handle,
+                ALOGV("sess_handle %" PRIx64 ", session_id:%d input_fd %d, dup fd %d", session_handle->handle,
                        session_handle->session_id, input_fd, dup_fd);
             }
          }
@@ -356,7 +357,7 @@ static void add_session_handle_to_list_l(uint32_t session_id, uint64_t handle)
         return;
     }
     session_handle->handle = handle;
-    ALOGV("%s: Adding session id %d and handle %lx to client handle list \n", __func__, session_id, handle);
+    ALOGV("%s: Adding session id %d and handle %" PRIx64 " to client handle list \n", __func__, session_id, handle);
 }
 
 namespace vendor {
@@ -435,7 +436,7 @@ void ipc_callback (uint32_t session_id,
                          it = (hndle->shared_mem_fd_list.begin() + i);
                          if (it != hndle->shared_mem_fd_list.end())
                              hndle->shared_mem_fd_list.erase(it);
-                         ALOGV("input fd %d  payload fd %lu\n", input_fd,
+                         ALOGV("input fd %d  payload fd %" PRIu64 "\n", input_fd,
                                rw_done_payload->buff.alloc_info.alloc_handle);
                          break;
                      }
@@ -1388,7 +1389,7 @@ exit:
 Return<int32_t> AGM::ipc_agm_set_gapless_session_metadata(uint64_t hndl,
                      AgmGaplessSilenceType type, uint32_t silence) {
     enum agm_gapless_silence_type type_local = (enum agm_gapless_silence_type)type;
-    ALOGV("%s : handle = %lu \n", __func__, hndl);
+    ALOGV("%s : handle = %" PRIu64 " \n", __func__, hndl);
     return agm_set_gapless_session_metadata(hndl, type_local, silence);
 }
 

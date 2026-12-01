@@ -29,6 +29,7 @@
 **/
 #define LOG_TAG "PLUGIN: pcm"
 
+#include <inttypes.h>
 #include <agm/agm_api.h>
 #include <errno.h>
 #include <limits.h>
@@ -370,7 +371,7 @@ static int agm_pcm_plugin_update_hw_ptr(struct agm_pcm_priv *priv)
             priv->pos_buf->hw_ptr_base = hw_base;
             AGM_LOGD("%s: crossed_boundary = %u, new_hw_ptr=%ld \n",
                                                 __func__, crossed_boundary, new_hw_ptr);
-            AGM_LOGD("%s: delta_wall_clk_frames = %x, delta_wall_clk_us=%ld \n",
+            AGM_LOGD("%s: delta_wall_clk_frames = %x, delta_wall_clk_us=%" PRId64 " \n",
                                                 __func__, delta_wall_clk_frames, delta_wall_clk_us);
             AGM_LOGD("%s: shared buffer length = %lx \n",
                                                 __func__, priv->total_size_frames);
